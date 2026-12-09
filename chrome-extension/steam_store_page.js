@@ -8,13 +8,19 @@
 
             const otherSiteInfoElement = document.querySelector("div.apphub_OtherSiteInfo");
             const communityElement = otherSiteInfoElement.querySelector("a");
-            const queueCtnElement = document.getElementById("queueCtn");
+            // #queueCtn only exists when logged in; logged-out pages only have div.queue_ctn
+            // (containing the "Sign in to add this item to your wishlist" notice).
+            const queueCtnElement = document.getElementById("queueCtn")
+                || document.querySelector("div.queue_ctn")
+                || document.getElementById("queueActionsCtn");
             // insert to top one child.
             const queueSmallButtonDivElement = document.createElement("div");
             queueSmallButtonDivElement.style.paddingLeft = "16px";
             queueSmallButtonDivElement.style.paddingRight = "16px";
-            
-            queueCtnElement.insertBefore(queueSmallButtonDivElement, queueCtnElement.firstChild);
+
+            if (queueCtnElement) {
+                queueCtnElement.insertBefore(queueSmallButtonDivElement, queueCtnElement.firstChild);
+            }
             function createNewLargeButton(text, url) {
                 const newElement = communityElement.cloneNode(true);
                 newElement.classList.add("ex-site-button");
